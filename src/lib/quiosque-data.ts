@@ -35,6 +35,7 @@ export async function fetchBootstrap(): Promise<BootstrapData> {
   if (firstError) throw firstError;
 
   const statistics = stats.data?.[0] ?? { paid_count: 0, revenue_cents: 0 };
+  if (!tipBalance.data) throw new Error("Saldo de gorjetas não encontrado.");
   return {
     categories: categories.data ?? [],
     products: products.data ?? [],

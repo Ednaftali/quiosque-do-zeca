@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- The kiosk is one screen at `/` split into four tabs; a new screen becomes another
+  tab in `src/routes/index.tsx`, not a new route.
+- Every read of the menu, orders and tips goes through the shared query in
+  `src/lib/quiosque-queries.ts`, so invalidating that one key refreshes all tabs at once.
+- Prices live in cents everywhere (`price_cents`, `total_cents`); only the UI converts
+  them with `formatMoney`, and only user input is parsed with `parseMoneyToCents`.

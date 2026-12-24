@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { applyTipToBalances, calculateLineTotal, calculateOrderTotal } from "@/lib/order-utils";
+import {
+  applyTipToBalances,
+  calculateLineTotal,
+  calculateOrderTotal,
+  parseMoneyToCents,
+} from "@/lib/order-utils";
 import type { DraftItem } from "@/lib/quiosque-types";
 
 const miniPastel: DraftItem = {
@@ -56,5 +61,19 @@ describe("Gorjetas", () => {
       receivable_cents: 1000,
       received_cents: 4500,
     });
+  });
+});
+
+describe("Preço digitado no balcão", () => {
+  it("lê R$ 1.234,56 como 123456 centavos", () => {
+    expect(parseMoneyToCents("R$ 1.234,56")).toBe(123456);
+  });
+
+  it("lê 12,00 como 1200 centavos", () => {
+    expect(parseMoneyToCents("12,00")).toBe(1200);
+  });
+
+  it("recusa campo vazio", () => {
+    expect(Number.isNaN(parseMoneyToCents(""))).toBe(true);
   });
 });
